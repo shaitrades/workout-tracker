@@ -436,9 +436,9 @@
         async function initAuth() {
             if (!auth) {
                 // Fallback to local rendering if Firebase config missing
-                renderDayPills();
-                loadDayWorkout(currentDayNumber);
-                updateJournalStats();
+                window.renderDayPills();
+                window.loadDayWorkout(currentDayNumber);
+                window.updateJournalStats();
                 return;
             }
             try {
@@ -453,8 +453,8 @@
                 console.error("Firebase Auth Error:", error);
             }
             // Initial render
-            renderDayPills();
-            loadDayWorkout(currentDayNumber);
+            window.renderDayPills();
+            window.loadDayWorkout(currentDayNumber);
         }
 
         function setupFirestoreListeners() {
@@ -466,10 +466,10 @@
                 snapshot.forEach(doc => logs.push({ id: doc.id, ...doc.data() }));
                 // Sort descending by timestamp
                 journalLogs = logs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-                updateJournalStats();
-                renderJournalEntries();
+                window.updateJournalStats();
+                window.renderJournalEntries();
                 // Re-render today's lift so 'Last logged' badges update instantly
-                loadDayWorkout(currentDayNumber); 
+                window.loadDayWorkout(currentDayNumber); 
             }, (error) => {
                 console.error("Firestore Error:", error);
             });
@@ -592,9 +592,6 @@
         let timerInterval = null;
         let breatheInterval = null;
         let remainingSeconds = 90;
-
-        // Start App
-        initAuth();
 
         window.renderDayPills = function() {
             const container = document.getElementById('daySelectorContainer');
@@ -1085,7 +1082,8 @@
                 });
             });
             const dl = document.createElement("a"); dl.setAttribute("href", encodeURI("data:text/csv;charset=utf-8," + rows.map(e => e.join(",")).join("\n"))); dl.setAttribute("download", `cns_lifts_${Date.now()}.csv`); dl.click();
-        };        window.seedSampleLogs = function() { showToast("Demo seed not supported in Cloud Mode"); };
+        };
+        window.seedSampleLogs = function() { showToast("Demo seed not supported in Cloud Mode"); };
 
         function showToast(msg) {
             const toast = document.getElementById('toastBanner');
@@ -1093,6 +1091,9 @@
             toast.classList.remove('hidden'); toast.classList.add('flex');
             setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2600);
         }
+
+        // Start App
+        initAuth();
     </script>
 </body>
 </html>
