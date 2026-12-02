@@ -67,6 +67,15 @@
         .breathe-circle {
             transition: transform 1s linear, border-color 0.8s ease;
         }
+        
+        /* 
+           SAFETY FALLBACKS:
+           If iOS Safari blocks the Tailwind CDN or connection drops, 
+           these rules prevent the app from visually exploding.
+        */
+        .hidden { display: none !important; }
+        svg { max-width: 24px; max-height: 24px; display: inline-block; }
+        #breatheRing { max-width: 100%; max-height: 100%; }
     </style>
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
@@ -1076,8 +1085,7 @@
                 });
             });
             const dl = document.createElement("a"); dl.setAttribute("href", encodeURI("data:text/csv;charset=utf-8," + rows.map(e => e.join(",")).join("\n"))); dl.setAttribute("download", `cns_lifts_${Date.now()}.csv`); dl.click();
-        };
-        window.seedSampleLogs = function() { showToast("Demo seed not supported in Cloud Mode"); };
+        };        window.seedSampleLogs = function() { showToast("Demo seed not supported in Cloud Mode"); };
 
         function showToast(msg) {
             const toast = document.getElementById('toastBanner');
