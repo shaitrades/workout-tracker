@@ -8,7 +8,8 @@
     <meta name="apple-mobile-web-app-title" content="CNS Recomp">
     <meta name="theme-color" content="#0A0A0C">
     <title>CNS-Sparing Protocol & Journal</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Added cache-busting version parameter to force Safari to fetch fresh styles -->
+    <script src="https://cdn.tailwindcss.com?v=3.4.3"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -155,7 +156,7 @@
                         </h3>
                         <p class="text-[11px] text-zinc-400 mt-0.5">Restore neurotransmitters before booting NinjaTrader</p>
                     </div>
-                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">11:00 AM Fast</span>
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Evening NY Open</span>
                 </div>
 
                 <!-- Checkboxes -->
@@ -179,7 +180,7 @@
 
                 <!-- Post-Workout Energy State Selector -->
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-300 mb-2">Post-Workout Mental Capital State</label>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-2">Pre-Market Mental Capital State</label>
                     <div class="grid grid-cols-3 gap-2" id="energySelectorGroup">
                         <button type="button" onclick="selectEnergyState('Primed')" data-state="Primed" class="energy-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition flex flex-col items-center gap-0.5 bg-emerald-500/15 border-emerald-500 text-emerald-300">
                             <span>⚡ Primed</span>
@@ -306,16 +307,16 @@
                 </h3>
                 <div class="divide-y divide-borderDark text-xs">
                     <div class="py-2.5 flex justify-between items-start gap-4">
-                        <span class="font-semibold text-zinc-200 shrink-0">Fasting Window</span>
-                        <span class="text-zinc-400 text-right">Break fast strictly at 11:00 AM with high-protein whole foods.</span>
+                        <span class="font-semibold text-zinc-200 shrink-0">Evening Trading</span>
+                        <span class="text-zinc-400 text-right">Keep pre-market dinner low-carb. Carb load post-trading.</span>
                     </div>
                     <div class="py-2.5 flex justify-between items-start gap-4">
-                        <span class="font-semibold text-emerald-400 shrink-0">Post-Workout Bridge</span>
-                        <span class="text-zinc-400 text-right">L-Tyrosine + L-Theanine + Alpha-GPC + CDP-Choline immediately after cardio/vacuums.</span>
+                        <span class="font-semibold text-emerald-400 shrink-0">Pre-Market Bridge</span>
+                        <span class="text-zinc-400 text-right">L-Tyrosine + L-Theanine + Alpha-GPC + CDP-Choline before booting NinjaTrader.</span>
                     </div>
                     <div class="py-2.5 flex justify-between items-start gap-4">
                         <span class="font-semibold text-zinc-200 shrink-0">Daily Foundation</span>
-                        <span class="text-zinc-400 text-right">Creatine Monohydrate, Zinc, Boron, and Omega-3s with dinner.</span>
+                        <span class="text-zinc-400 text-right">Creatine Monohydrate, Zinc, Boron, and Omega-3s with final meal.</span>
                     </div>
                     <div class="py-2.5 flex justify-between items-start gap-4">
                         <span class="font-semibold text-zinc-200 shrink-0">Waist Control</span>
